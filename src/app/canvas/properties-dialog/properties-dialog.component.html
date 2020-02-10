@@ -3,9 +3,9 @@
 	<div mat-dialog-content>
 		<div #propertiesFormContainer id="propertiesFormContainer" class="properties-form-container">
 			<ng-container>
-				<div class="field-container" *ngFor="let property of uiComponent.getProperties()">
+				<div class="field-container" *ngFor="let property of properties">
 					<span class="field-name">{{property.text}}</span>
-					<span [innerHTML]="getInnerHtml(property.uiComponentType)"></span>
+					<span [innerHTML]="getInnerHtml(property)"></span>
 					<br/>
 				</div>
 			</ng-container>

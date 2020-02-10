@@ -25,4 +25,8 @@ export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownCompon
   getKind(): Type<UiDropdownComponent> {
     return UiDropdownComponent;
   }
+
+  getValue(): any {
+    return "";
+  }
 }

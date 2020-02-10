@@ -28,4 +28,8 @@ export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent>
   getKind(): Type<UiButtonComponent> {
     return UiButtonComponent;
   }
+
+  getValue(): any {
+    return this.text;
+  }
 }

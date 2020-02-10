@@ -27,4 +27,8 @@ export class UiLabelComponent implements OnInit, UiComponent<UiLabelComponent> {
   getKind(): Type<UiLabelComponent> {
     return UiLabelComponent;
   }
+
+  getValue(): any {
+    return this.text;
+  }
 }

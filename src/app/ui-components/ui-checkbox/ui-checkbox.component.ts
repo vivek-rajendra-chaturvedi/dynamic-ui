@@ -9,6 +9,7 @@ import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
   styleUrls: ['./ui-checkbox.component.scss']
 })
 export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxComponent> {
+
   items = ['Yes', 'No'];
 
   constructor() { }
@@ -25,4 +26,9 @@ export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxCompon
   getKind(): Type<UiCheckboxComponent> {
     return UiCheckboxComponent;
   }
+
+  getValue(): any {
+    return "";
+  }
+
 }

@@ -26,4 +26,8 @@ export class UiRadioButtonsComponent implements OnInit, UiComponent<UiRadioButto
   getKind(): Type<UiRadioButtonsComponent> {
     return UiRadioButtonsComponent;
   }
+
+  getValue(): any {
+    return "";
+  }
 }

@@ -9,6 +9,8 @@ import {Property} from "../../domain/property";
 })
 export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponent> {
 
+  value: string;
+
   constructor() { }
 
   ngOnInit(): void {
@@ -22,5 +24,9 @@ export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponen
 
   getKind(): Type<UiTextBoxComponent> {
     return UiTextBoxComponent
+  }
+
+  getValue(): any {
+    return this.value;
   }
 }
