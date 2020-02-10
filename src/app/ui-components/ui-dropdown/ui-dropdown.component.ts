@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {UiComponent} from "../../domain/ui_component";
@@ -8,7 +8,7 @@ import {UiComponent} from "../../domain/ui_component";
   templateUrl: './ui-dropdown.component.html',
   styleUrls: ['./ui-dropdown.component.scss']
 })
-export class UiDropdownComponent implements OnInit, UiComponent {
+export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownComponent> {
   items = ['One', 'Two', 'Three'];
 
   constructor() { }
@@ -16,13 +16,13 @@ export class UiDropdownComponent implements OnInit, UiComponent {
   ngOnInit(): void {
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): any {
+  getKind(): Type<UiDropdownComponent> {
     return UiDropdownComponent;
   }
 }

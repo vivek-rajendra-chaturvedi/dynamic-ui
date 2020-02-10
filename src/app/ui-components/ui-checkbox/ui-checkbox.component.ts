@@ -1,15 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
-import {UiButtonComponent} from "../ui-button/ui-button.component";
 
 @Component({
   selector: 'ui-checkbox',
   templateUrl: './ui-checkbox.component.html',
   styleUrls: ['./ui-checkbox.component.scss']
 })
-export class UiCheckboxComponent implements OnInit, UiComponent {
+export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxComponent> {
   items = ['Yes', 'No'];
 
   constructor() { }
@@ -17,13 +16,13 @@ export class UiCheckboxComponent implements OnInit, UiComponent {
   ngOnInit(): void {
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): any {
+  getKind(): Type<UiCheckboxComponent> {
     return UiCheckboxComponent;
   }
 }

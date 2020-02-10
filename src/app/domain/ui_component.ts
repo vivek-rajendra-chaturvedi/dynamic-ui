@@ -1,7 +1,7 @@
 import {Property} from "./property";
-import {ComponentType} from "@angular/cdk/overlay";
+import {Type} from "@angular/core";
 
-export interface UiComponent {
-	getProperties(): Property[]
-	getKind(): ComponentType<UiComponent>
+export interface UiComponent<T> {
+	getProperties(): Property<any>[]
+	getKind(): Type<T>
 }

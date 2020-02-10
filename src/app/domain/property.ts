@@ -1,12 +1,11 @@
-import {UiComponent} from "./ui_component";
+import {Type} from "@angular/core";
 
-export class Property {
+export class Property<T> {
 
 	text: string;
-	uiComponent: UiComponent;
+	uiComponentType: Type<T>;
 
-	constructor(text: string, uiComponent: any) {
+	constructor(text: string) {
 		this.text = text;
-		this.uiComponent = uiComponent;
 	}
 }

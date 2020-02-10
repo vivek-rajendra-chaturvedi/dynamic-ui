@@ -8,7 +8,7 @@ import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
   templateUrl: './ui-button.component.html',
   styleUrls: ['./ui-button.component.scss']
 })
-export class UiButtonComponent implements OnInit, UiComponent {
+export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent> {
   text: string;
 
   constructor() { }
@@ -17,13 +17,13 @@ export class UiButtonComponent implements OnInit, UiComponent {
     this.text = "Button!"
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): Type<UiComponent> {
+  getKind(): Type<UiButtonComponent> {
     return UiButtonComponent;
   }
 }

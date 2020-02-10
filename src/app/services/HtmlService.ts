@@ -8,7 +8,6 @@ import {
 } from "@angular/core";
 import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
 import {UiComponent} from "../domain/ui_component";
-import {ComponentType} from "@angular/cdk/overlay";
 
 @Injectable({providedIn: "root"})
 export class HtmlService {
@@ -22,14 +21,14 @@ export class HtmlService {
 		this.factoryResolver = factoryResolver;
 	}
 
-	createUiComponent(uiComponent: any, viewContainerRef: ViewContainerRef): ComponentRef<UiComponent> {
+	createUiComponent(uiComponent: any, viewContainerRef: ViewContainerRef): ComponentRef<UiComponent<any>> {
 		const factory = this.factoryResolver.resolveComponentFactory(uiComponent);
 		const component = factory.create(viewContainerRef.injector);
 		component.changeDetectorRef.detectChanges();
-		return component as ComponentRef<UiComponent>;
+		return component as ComponentRef<UiComponent<any>>;
 	}
 
-	getHtmlForComponentRef(component: ComponentRef<UiComponent>): SafeHtml {
+	getHtmlForComponentRef(component: ComponentRef<UiComponent<any>>): SafeHtml {
 		let htmlElement = (component.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
 		return this.getHtmlForElement(htmlElement);
 	}

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {UiComponent} from "../../domain/ui_component";
@@ -8,7 +8,7 @@ import {UiComponent} from "../../domain/ui_component";
   templateUrl: './ui-label.component.html',
   styleUrls: ['./ui-label.component.scss']
 })
-export class UiLabelComponent implements OnInit, UiComponent {
+export class UiLabelComponent implements OnInit, UiComponent<UiLabelComponent> {
   text: string;
 
   constructor() { }
@@ -17,13 +17,13 @@ export class UiLabelComponent implements OnInit, UiComponent {
     this.text = "The Great Labeler!!!"
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): any {
+  getKind(): Type<UiLabelComponent> {
     return UiLabelComponent;
   }
 }

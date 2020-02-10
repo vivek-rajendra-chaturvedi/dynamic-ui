@@ -12,9 +12,9 @@ import {MatDialog} from "@angular/material/dialog";
 })
 export class CanvasComponent {
 
-	@ViewChild('openSpaceContainer') viewContainerRef: ViewContainerRef
+	@ViewChild('openSpaceContainer') viewContainerRef: ViewContainerRef;
 
-	uiComponents: UiComponent[] = [];
+	uiComponents: UiComponent<any>[] = [];
 
 	private htmlUtilsService: HtmlService;
 
@@ -32,19 +32,19 @@ export class CanvasComponent {
 		return this.htmlUtilsService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
-	getInnerHtml(uiComponent: UiComponent) {
+	getInnerHtml(uiComponent: UiComponent<any>) {
 		let uiComponentRef = this.htmlUtilsService.createUiComponent(uiComponent.getKind(), this.viewContainerRef);
 		return this.htmlUtilsService.getHtmlForComponentRef(uiComponentRef);
 	}
 
-	onUiComponentContextClick(uiComponent: UiComponent) {
+	onUiComponentContextClick(uiComponent: UiComponent<any>) {
 		console.log(uiComponent.getKind().name);
 		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
 			width: '250px',
 			data: uiComponent
 		});
 
-		dialogRef.afterClosed().subscribe(result => {
+		dialogRef.afterClosed().subscribe(() => {
 			console.log('The dialog was closed');
 		});
 	}

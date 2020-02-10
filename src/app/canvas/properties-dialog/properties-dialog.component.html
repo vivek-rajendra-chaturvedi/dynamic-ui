@@ -5,7 +5,7 @@
 			<div *ngFor="let property of data.getProperties()">
 				<mat-form-field appearance="fill">
 					<mat-label>{{property.text}}</mat-label>
-					<div [innerHTML]="getInnerHtml(property.uiComponent)"></div>
+					<div [innerHTML]="getInnerHtml()"></div>
 				</mat-form-field>
 			</div>
 			<br>

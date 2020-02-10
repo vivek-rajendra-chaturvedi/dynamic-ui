@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {UiComponent} from "../../domain/ui_component";
@@ -8,7 +8,7 @@ import {UiComponent} from "../../domain/ui_component";
   templateUrl: './ui-radio-buttons.component.html',
   styleUrls: ['./ui-radio-buttons.component.scss']
 })
-export class UiRadioButtonsComponent implements OnInit, UiComponent {
+export class UiRadioButtonsComponent implements OnInit, UiComponent<UiRadioButtonsComponent> {
 
   items = ['1', '2'];
 
@@ -17,13 +17,13 @@ export class UiRadioButtonsComponent implements OnInit, UiComponent {
   ngOnInit(): void {
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): any {
+  getKind(): Type<UiRadioButtonsComponent> {
     return UiRadioButtonsComponent;
   }
 }

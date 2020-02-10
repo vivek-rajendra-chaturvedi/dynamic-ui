@@ -8,21 +8,21 @@ import {HtmlService} from "../../services/HtmlService";
 	templateUrl: './properties-dialog.component.html',
 	styleUrls: ['./properties-dialog.component.scss']
 })
-export class PropertiesDialogComponent implements OnInit {
+export class PropertiesDialogComponent<T> implements OnInit {
 
 	@ViewChild("propertiesFormContainer") private viewContainerRef: ViewContainerRef;
 
 	constructor(
-		public dialogRef: MatDialogRef<PropertiesDialogComponent>,
-		@Inject(MAT_DIALOG_DATA) public data: UiComponent,
+		public dialogRef: MatDialogRef<PropertiesDialogComponent<any>>,
+		@Inject(MAT_DIALOG_DATA) public data: UiComponent<T>,
 		@Inject(HtmlService) public htmlService) {
 	}
 
 	ngOnInit(): void {
 	}
 
-	getInnerHtml(uiComponent: UiComponent) {
-		return this.htmlService.getHtmlForUiComponent(uiComponent.getKind(), this.viewContainerRef);
+	getInnerHtml() {
+		return this.htmlService.getHtmlForUiComponent(this.data.getKind(), this.viewContainerRef);
 	}
 
 	onSubmit() {

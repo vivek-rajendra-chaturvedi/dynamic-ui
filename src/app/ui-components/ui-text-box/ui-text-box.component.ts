@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Property} from "../../domain/property";
 
@@ -7,20 +7,20 @@ import {Property} from "../../domain/property";
   templateUrl: './ui-text-box.component.html',
   styleUrls: ['./ui-text-box.component.scss']
 })
-export class UiTextBoxComponent implements OnInit, UiComponent {
+export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponent> {
 
   constructor() { }
 
   ngOnInit(): void {
   }
 
-  getProperties(): Property[] {
+  getProperties(): Property<any>[] {
     return [
-      new Property("text", UiTextBoxComponent)
+      new Property<UiTextBoxComponent>("text")
     ];
   }
 
-  getKind(): any {
+  getKind(): Type<UiTextBoxComponent> {
     return UiTextBoxComponent
   }
 }
