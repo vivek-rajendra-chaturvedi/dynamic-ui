@@ -1,13 +1,29 @@
 import {NgModule} from '@angular/core';
 import {UiButtonComponent} from './ui-button/ui-button.component';
-import {DragDropModule} from "@angular/cdk/drag-drop";
+import {UiTextBoxComponent} from "./ui-text-box/ui-text-box.component";
+import { UiLabelComponent } from './ui-label/ui-label.component';
+import { UiDropdownComponent } from './ui-dropdown/ui-dropdown.component';
+import { UiRadioButtonsComponent } from './ui-radio-buttons/ui-radio-buttons.component';
+import { UiCheckboxComponent } from './ui-checkbox/ui-checkbox.component';
+import {MatRadioModule} from "@angular/material/radio";
+import {MatSelectModule} from "@angular/material/select";
+import {MatCheckboxModule} from "@angular/material/checkbox";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
 	declarations: [
-		UiButtonComponent
+		UiButtonComponent,
+		UiTextBoxComponent,
+		UiLabelComponent,
+		UiDropdownComponent,
+		UiRadioButtonsComponent,
+		UiCheckboxComponent
 	],
 	imports: [
-		DragDropModule,
+		MatRadioModule,
+		MatSelectModule,
+		MatCheckboxModule,
+		CommonModule
 	],
 	providers: [],
 })

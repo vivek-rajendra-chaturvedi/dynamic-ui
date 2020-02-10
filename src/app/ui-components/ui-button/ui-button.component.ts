@@ -14,9 +14,4 @@ export class UiButtonComponent implements OnInit {
   ngOnInit(): void {
     this.text = "Button!"
   }
-
-  setText(text: string) {
-    this.text = text;
-  }
-
 }

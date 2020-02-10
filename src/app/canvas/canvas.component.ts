@@ -1,5 +1,4 @@
 import {Component, ComponentFactoryResolver, EmbeddedViewRef, Inject, ViewChild, ViewContainerRef} from '@angular/core';
-import {UiButtonComponent} from "../ui-components/ui-button/ui-button.component";
 import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 
 @Component({

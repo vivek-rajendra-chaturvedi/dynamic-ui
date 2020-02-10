@@ -8,19 +8,22 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AppComponent} from "./app.component";
 import { ToolbarComponent } from './toolbar/toolbar.component';
 import {UiComponentModule} from "./ui-components/ui-components.module";
+import { UiTextBoxComponent } from './ui-components/ui-text-box/ui-text-box.component';
+import {MatDividerModule} from "@angular/material/divider";
 
 @NgModule({
   declarations: [
     AppComponent,
     CanvasComponent,
-    ToolbarComponent,
+    ToolbarComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     DragDropModule,
-    UiComponentModule
+    UiComponentModule,
+    MatDividerModule
   ],
   providers: [],
   bootstrap: [AppComponent]
