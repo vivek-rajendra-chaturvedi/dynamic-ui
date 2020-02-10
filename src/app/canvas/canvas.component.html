@@ -1,6 +1,6 @@
 <div #openSpaceContainer id="openSpaceContainer">
-	<ng-container *ngFor="let comp of ui_components">
-		<div [innerHTML]="comp" cdkDrag>
+	<ng-container *ngFor="let uiComponent of uiComponents">
+		<div cdkDrag [innerHTML]="getInnerHtml(uiComponent)" class="ui_component_container" (contextmenu)="onUiComponentContextClick(uiComponent)">
 		</div>
 	</ng-container>
 </div>

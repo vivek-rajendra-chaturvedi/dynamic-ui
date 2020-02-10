@@ -1,17 +1,29 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, Type} from '@angular/core';
+import {UiComponent} from "../../domain/ui_component";
+import {Property} from "../../domain/property";
+import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 
 @Component({
   selector: 'app-ui-button',
   templateUrl: './ui-button.component.html',
   styleUrls: ['./ui-button.component.scss']
 })
-export class UiButtonComponent implements OnInit {
-
+export class UiButtonComponent implements OnInit, UiComponent {
   text: string;
 
   constructor() { }
 
   ngOnInit(): void {
     this.text = "Button!"
+  }
+
+  getProperties(): Property[] {
+    return [
+      new Property("text", UiTextBoxComponent)
+    ];
+  }
+
+  getKind(): Type<UiComponent> {
+    return UiButtonComponent;
   }
 }

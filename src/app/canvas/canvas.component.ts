@@ -1,5 +1,9 @@
-import {Component, ComponentFactoryResolver, EmbeddedViewRef, Inject, ViewChild, ViewContainerRef} from '@angular/core';
-import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
+import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
+import {SafeHtml} from '@angular/platform-browser';
+import {HtmlService} from "../services/HtmlService";
+import {UiComponent} from "../domain/ui_component";
+import {PropertiesDialogComponent} from "./properties-dialog/properties-dialog.component";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
 	selector: 'open-space',
@@ -8,33 +12,40 @@ import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 })
 export class CanvasComponent {
 
-	private factoryResolver: ComponentFactoryResolver;
-	private sanitizer;
+	@ViewChild('openSpaceContainer') viewContainerRef: ViewContainerRef
 
-	@ViewChild('openSpaceContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef
+	uiComponents: UiComponent[] = [];
 
-	ui_components: SafeHtml[] = [];
+	private htmlUtilsService: HtmlService;
 
-	constructor(@Inject(ComponentFactoryResolver) factoryResolver,
-							@Inject(DomSanitizer) sanitizer) {
-		this.sanitizer = sanitizer;
-		this.factoryResolver = factoryResolver;
+	constructor(@Inject(HtmlService) htmlUtilsService,
+							@Inject(MatDialog) public dialog) {
+		this.htmlUtilsService = htmlUtilsService;
 	}
 
-	addUiComponent(uiComponent) {
-		let htmlElement = this.getInnerHtml(uiComponent);
-		this.ui_components.push(htmlElement);
+	addUiComponent(uiComponent: any) {
+		let uiComponentComponentRef = this.htmlUtilsService.createUiComponent(uiComponent, this.viewContainerRef);
+		this.uiComponents.push(uiComponentComponentRef.instance);
 	}
 
-	getHtml(): SafeHtml {
-		return this.sanitizer.bypassSecurityTrustHtml(this.viewContainerRef.element.nativeElement.innerHTML);
+	generateHtml(): SafeHtml {
+		return this.htmlUtilsService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
-	private getInnerHtml(uiComponent) {
-		const factory = this.factoryResolver.resolveComponentFactory(uiComponent);
-		const component = factory.create(this.viewContainerRef.injector);
-		component.changeDetectorRef.detectChanges();
-		let htmlElement = (component.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
-		return this.sanitizer.bypassSecurityTrustHtml(htmlElement.innerHTML);
+	getInnerHtml(uiComponent: UiComponent) {
+		let uiComponentRef = this.htmlUtilsService.createUiComponent(uiComponent.getKind(), this.viewContainerRef);
+		return this.htmlUtilsService.getHtmlForComponentRef(uiComponentRef);
+	}
+
+	onUiComponentContextClick(uiComponent: UiComponent) {
+		console.log(uiComponent.getKind().name);
+		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
+			width: '250px',
+			data: uiComponent
+		});
+
+		dialogRef.afterClosed().subscribe(result => {
+			console.log('The dialog was closed');
+		});
 	}
 }

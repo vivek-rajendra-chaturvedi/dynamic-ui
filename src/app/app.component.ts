@@ -1,5 +1,6 @@
 import {Component, ViewChild} from '@angular/core';
 import {CanvasComponent} from "./canvas/canvas.component";
+import {UiComponent} from "./domain/ui_component";
 
 @Component({
   selector: 'app-root',
@@ -12,11 +13,11 @@ export class AppComponent {
   @ViewChild("openSpace") canvas: CanvasComponent;
 
 
-  addUiComponent(uiComponent) {
+  addUiComponent(uiComponent: any) {
     this.canvas.addUiComponent(uiComponent);
   }
 
 	generateHtml() {
-		console.log(this.canvas.getHtml().toString());
+		console.log(this.canvas.generateHtml().toString());
 	}
 }
