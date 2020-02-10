@@ -15,4 +15,8 @@ export class AppComponent {
   addUiComponent(uiComponent) {
     this.canvas.addUiComponent(uiComponent);
   }
+
+	generateHtml() {
+		console.log(this.canvas.getHtml().toString());
+	}
 }

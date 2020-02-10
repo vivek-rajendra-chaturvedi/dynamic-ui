@@ -15,6 +15,8 @@ export class ToolbarComponent implements OnInit {
 
   @Output() onAddUiComponent = new EventEmitter<any>();
 
+  @Output() onGenerateHtml = new EventEmitter<void>();
+
   constructor() { }
 
   ngOnInit(): void {
@@ -43,4 +45,8 @@ export class ToolbarComponent implements OnInit {
   onAddRadioButtons() {
     this.onAddUiComponent.emit(UiRadioButtonsComponent);
   }
+
+	onGenerateHtmlButton() {
+		this.onGenerateHtml.emit();
+	}
 }

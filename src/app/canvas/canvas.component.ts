@@ -9,7 +9,7 @@ import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 export class CanvasComponent {
 
 	private factoryResolver: ComponentFactoryResolver;
-  private sanitizer;
+	private sanitizer;
 
 	@ViewChild('openSpaceContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef
 
@@ -17,20 +17,24 @@ export class CanvasComponent {
 
 	constructor(@Inject(ComponentFactoryResolver) factoryResolver,
 							@Inject(DomSanitizer) sanitizer) {
-    this.sanitizer = sanitizer;
+		this.sanitizer = sanitizer;
 		this.factoryResolver = factoryResolver;
 	}
 
 	addUiComponent(uiComponent) {
-    let htmlElement = this.getInnerHtml(uiComponent);
-    this.ui_components.push(htmlElement);
+		let htmlElement = this.getInnerHtml(uiComponent);
+		this.ui_components.push(htmlElement);
 	}
 
-  private getInnerHtml(uiComponent) {
-    const factory = this.factoryResolver.resolveComponentFactory(uiComponent);
-    const component = factory.create(this.viewContainerRef.injector);
-    component.changeDetectorRef.detectChanges();
-    let htmlElement = (component.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
-    return this.sanitizer.bypassSecurityTrustHtml(htmlElement.innerHTML);
-  }
+	getHtml(): SafeHtml {
+		return this.sanitizer.bypassSecurityTrustHtml(this.viewContainerRef.element.nativeElement.innerHTML);
+	}
+
+	private getInnerHtml(uiComponent) {
+		const factory = this.factoryResolver.resolveComponentFactory(uiComponent);
+		const component = factory.create(this.viewContainerRef.injector);
+		component.changeDetectorRef.detectChanges();
+		let htmlElement = (component.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
+		return this.sanitizer.bypassSecurityTrustHtml(htmlElement.innerHTML);
+	}
 }
