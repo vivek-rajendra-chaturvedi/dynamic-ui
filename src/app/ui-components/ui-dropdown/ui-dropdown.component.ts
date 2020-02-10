@@ -16,9 +16,9 @@ export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownCompon
   ngOnInit(): void {
   }
 
-  getProperties(): Property<any>[] {
+  getProperties(): Property[] {
     return [
-      new Property<UiTextBoxComponent>("text")
+      new Property("text", UiTextBoxComponent)
     ];
   }
 

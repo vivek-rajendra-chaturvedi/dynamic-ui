@@ -1,0 +1,24 @@
+app-properties-dialog {
+
+  .dialog-container {
+
+    padding-left: 100px;
+
+    #propertiesFormContainer {
+      width: 350px;
+
+      .field-container {
+        margin: 10px;
+        align-content: center;
+
+        span {
+          width: 50%;
+        }
+      }
+
+      .field-name {
+        margin-right: 15px;
+      }
+    }
+  }
+}

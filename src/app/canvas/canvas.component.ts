@@ -12,35 +12,36 @@ import {MatDialog} from "@angular/material/dialog";
 })
 export class CanvasComponent {
 
-	@ViewChild('openSpaceContainer') viewContainerRef: ViewContainerRef;
+	@ViewChild('openSpaceContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef;
 
 	uiComponents: UiComponent<any>[] = [];
 
-	private htmlUtilsService: HtmlService;
+	private htmlService: HtmlService;
 
-	constructor(@Inject(HtmlService) htmlUtilsService,
+	constructor(@Inject(HtmlService) htmlService,
 							@Inject(MatDialog) public dialog) {
-		this.htmlUtilsService = htmlUtilsService;
+		this.htmlService = htmlService;
 	}
 
 	addUiComponent(uiComponent: any) {
-		let uiComponentComponentRef = this.htmlUtilsService.createUiComponent(uiComponent, this.viewContainerRef);
+		let uiComponentComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
 		this.uiComponents.push(uiComponentComponentRef.instance);
 	}
 
 	generateHtml(): SafeHtml {
-		return this.htmlUtilsService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
+		return this.htmlService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
 	getInnerHtml(uiComponent: UiComponent<any>) {
-		let uiComponentRef = this.htmlUtilsService.createUiComponent(uiComponent.getKind(), this.viewContainerRef);
-		return this.htmlUtilsService.getHtmlForComponentRef(uiComponentRef);
+		let uiComponentRef = this.htmlService.createUiComponent(uiComponent.getKind(), this.viewContainerRef);
+		return this.htmlService.getHtmlForComponentRef(uiComponentRef);
 	}
 
-	onUiComponentContextClick(uiComponent: UiComponent<any>) {
+	onUiComponentContextClick(event: Event, uiComponent: UiComponent<any>) {
 		console.log(uiComponent.getKind().name);
+		event.preventDefault();
+
 		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
-			width: '250px',
 			data: uiComponent
 		});
 

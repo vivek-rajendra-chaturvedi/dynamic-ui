@@ -17,11 +17,12 @@ export class UiLabelComponent implements OnInit, UiComponent<UiLabelComponent> {
     this.text = "The Great Labeler!!!"
   }
 
-  getProperties(): Property<any>[] {
+  getProperties(): Property[] {
     return [
-      new Property<UiTextBoxComponent>("text")
+      new Property("text", UiTextBoxComponent)
     ];
   }
+
 
   getKind(): Type<UiLabelComponent> {
     return UiLabelComponent;

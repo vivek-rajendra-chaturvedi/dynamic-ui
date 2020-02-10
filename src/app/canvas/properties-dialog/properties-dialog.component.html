@@ -1,18 +1,18 @@
-<h1 mat-dialog-title>{{data.getKind().name}}</h1>
-<div mat-dialog-content>
-	<div #propertiesFormContainer id="propertiesFormContainer">
-		<div class="properties-form-container">
-			<div *ngFor="let property of data.getProperties()">
-				<mat-form-field appearance="fill">
-					<mat-label>{{property.text}}</mat-label>
-					<div [innerHTML]="getInnerHtml()"></div>
-				</mat-form-field>
-			</div>
-			<br>
+<div class="dialog-container">
+	<h1 mat-dialog-title>{{uiComponent.getKind().name}}</h1>
+	<div mat-dialog-content>
+		<div #propertiesFormContainer id="propertiesFormContainer" class="properties-form-container">
+			<ng-container>
+				<div class="field-container" *ngFor="let property of uiComponent.getProperties()">
+					<span class="field-name">{{property.text}}</span>
+					<span [innerHTML]="getInnerHtml(property.uiComponentType)"></span>
+					<br/>
+				</div>
+			</ng-container>
 		</div>
 	</div>
-</div>
-<div mat-dialog-actions>
-	<button mat-button (click)="onSubmit()">Submit</button>
-	<button mat-button [mat-dialog-close]="onClose()">Close</button>
+	<div mat-dialog-actions>
+		<button mat-button (click)="onSubmit()">Submit</button>
+		<button mat-button (click)="onClose()">Close</button>
+	</div>
 </div>

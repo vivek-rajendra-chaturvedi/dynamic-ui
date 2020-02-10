@@ -17,9 +17,11 @@ export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent>
     this.text = "Button!"
   }
 
-  getProperties(): Property<any>[] {
+  getProperties(): Property[] {
     return [
-      new Property<UiTextBoxComponent>("text")
+      new Property("Button Text", UiTextBoxComponent),
+      new Property("width", UiTextBoxComponent),
+      new Property("margin", UiTextBoxComponent)
     ];
   }
 

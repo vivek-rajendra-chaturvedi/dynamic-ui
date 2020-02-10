@@ -2,6 +2,6 @@ import {Property} from "./property";
 import {Type} from "@angular/core";
 
 export interface UiComponent<T> {
-	getProperties(): Property<any>[]
+	getProperties(): Property[]
 	getKind(): Type<T>
 }

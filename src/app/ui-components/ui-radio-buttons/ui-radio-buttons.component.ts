@@ -17,9 +17,9 @@ export class UiRadioButtonsComponent implements OnInit, UiComponent<UiRadioButto
   ngOnInit(): void {
   }
 
-  getProperties(): Property<any>[] {
+  getProperties(): Property[] {
     return [
-      new Property<UiTextBoxComponent>("text")
+      new Property("text", UiTextBoxComponent)
     ];
   }
 

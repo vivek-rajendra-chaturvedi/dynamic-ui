@@ -16,9 +16,9 @@ export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxCompon
   ngOnInit(): void {
   }
 
-  getProperties(): Property<any>[] {
+  getProperties(): Property[] {
     return [
-      new Property<UiTextBoxComponent>("text")
+      new Property("text", UiTextBoxComponent)
     ];
   }
 
