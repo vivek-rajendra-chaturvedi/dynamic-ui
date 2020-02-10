@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {UiButtonComponent} from "../ui-components/ui-button/ui-button.component";
 
 @Component({
   selector: 'toolbar',
@@ -7,9 +8,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ToolbarComponent implements OnInit {
 
+  @Output() onAddUiComponent = new EventEmitter<any>();
+
   constructor() { }
 
   ngOnInit(): void {
   }
 
+  onAddButton() {
+    this.onAddUiComponent.emit(UiButtonComponent);
+  }
 }

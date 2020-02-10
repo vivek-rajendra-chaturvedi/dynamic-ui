@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
+import {CanvasComponent} from "./canvas/canvas.component";
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,11 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'dynamic-ui';
+
+  @ViewChild("openSpace") canvas: CanvasComponent;
+
+
+  addUiComponent(uiComponent) {
+    this.canvas.addUiComponent(uiComponent);
+  }
 }

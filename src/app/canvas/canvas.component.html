@@ -1,5 +1,6 @@
-<div class="open-space-container">
-	<button cdkDrag cdkDragBoundary=".open-space-container">
-		Move Me!
-	</button>
+<div #openSpaceContainer id="openSpaceContainer">
+	<ng-container *ngFor="let comp of ui_components">
+		<div [innerHTML]="comp" cdkDrag>
+		</div>
+	</ng-container>
 </div>

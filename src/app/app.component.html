@@ -1,4 +1,6 @@
 <div id="app-root-container">
-	<toolbar></toolbar>
-	<open-space></open-space>
+	<toolbar
+		(onAddUiComponent)="addUiComponent($event)">
+	</toolbar>
+	<open-space #openSpace></open-space>
 </div>

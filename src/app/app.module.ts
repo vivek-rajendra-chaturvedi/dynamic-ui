@@ -7,18 +7,20 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {AppComponent} from "./app.component";
 import { ToolbarComponent } from './toolbar/toolbar.component';
+import {UiComponentModule} from "./ui-components/ui-components.module";
 
 @NgModule({
   declarations: [
     AppComponent,
     CanvasComponent,
-    ToolbarComponent
+    ToolbarComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
-    DragDropModule
+    DragDropModule,
+    UiComponentModule
   ],
   providers: [],
   bootstrap: [AppComponent]
