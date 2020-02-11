@@ -1,9 +1,9 @@
 import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
 import {SafeHtml} from '@angular/platform-browser';
 import {HtmlService} from "../services/HtmlService";
-import {UiComponent} from "../domain/ui_component";
 import {PropertiesDialogComponent} from "./properties-dialog/properties-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
+import {CanvasUiComponent} from "../domain/canvasUiComponent";
 
 @Component({
 	selector: 'open-space',
@@ -14,7 +14,7 @@ export class CanvasComponent {
 
 	@ViewChild('openSpaceContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef;
 
-	uiComponents: UiComponent<any>[] = [];
+	canvasUiComponents: CanvasUiComponent[] = [];
 
 	private htmlService: HtmlService;
 
@@ -24,25 +24,27 @@ export class CanvasComponent {
 	}
 
 	addUiComponent(uiComponent: any) {
-		let uiComponentComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
-		this.uiComponents.push(uiComponentComponentRef.instance);
+		let canvasUiComponent = new CanvasUiComponent(uiComponent);
+		canvasUiComponent.htmlContent = this.getInnerHtml(uiComponent);
+		this.canvasUiComponents.push(canvasUiComponent);
 	}
 
 	generateHtml(): SafeHtml {
 		return this.htmlService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
-	getInnerHtml(uiComponent: UiComponent<any>) {
-		let uiComponentRef = this.htmlService.createUiComponent(uiComponent.getKind(), this.viewContainerRef);
+	getInnerHtml(uiComponent: any) {
+		let uiComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
 		return this.htmlService.getHtmlForComponentRef(uiComponentRef);
 	}
 
-	onUiComponentContextClick(event: Event, uiComponent: UiComponent<any>) {
-		console.log(uiComponent.getKind().name);
+	onUiComponentContextClick(event: Event, uiComponentId: number) {
 		event.preventDefault();
 
+		let canvasUiComponent = this.canvasUiComponents.find(uiComponent => uiComponent.id === uiComponentId);
+
 		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
-			data: uiComponent
+			data: this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef).instance
 		});
 
 		dialogRef.afterClosed().subscribe(() => {
@@ -50,3 +52,4 @@ export class CanvasComponent {
 		});
 	}
 }
+
