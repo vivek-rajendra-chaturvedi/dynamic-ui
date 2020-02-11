@@ -25,17 +25,12 @@ export class CanvasComponent {
 
 	addUiComponent(uiComponent: any) {
 		let canvasUiComponent = new CanvasUiComponent(uiComponent);
-		canvasUiComponent.htmlContent = this.getInnerHtml(uiComponent);
+		canvasUiComponent.htmlContent = this.htmlService.getInnerHtml(uiComponent, this.viewContainerRef);
 		this.canvasUiComponents.push(canvasUiComponent);
 	}
 
 	generateHtml(): SafeHtml {
 		return this.htmlService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
-	}
-
-	getInnerHtml(uiComponent: any) {
-		let uiComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
-		return this.htmlService.getHtmlForComponentRef(uiComponentRef);
 	}
 
 	onUiComponentContextClick(event: Event, uiComponentId: number) {

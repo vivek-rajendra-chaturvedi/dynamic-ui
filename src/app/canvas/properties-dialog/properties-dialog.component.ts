@@ -1,50 +1,36 @@
-import {Component, ComponentRef, Inject, ViewChild, ViewContainerRef} from '@angular/core';
+import {Component, Inject, OnInit, ViewChild, ViewContainerRef} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {UiComponent} from "../../domain/ui_component";
 import {HtmlService} from "../../services/HtmlService";
-import {Property} from "../../domain/property";
+import {PropertyUiComponent} from "../../domain/PropertyUiComponent";
 
 @Component({
 	selector: 'app-properties-dialog',
 	templateUrl: './properties-dialog.component.html',
 	styleUrls: ['./properties-dialog.component.scss']
 })
-export class PropertiesDialogComponent {
+export class PropertiesDialogComponent implements OnInit {
 
-	private htmlService: HtmlService;
-	private fields: Map<string, ComponentRef<UiComponent<any>>> = new Map<string, ComponentRef<UiComponent<any>>>();
+	fields: PropertyUiComponent[] = [];
 
-	properties: Property[];
-
-	@ViewChild('propertiesFormContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef;
+	@ViewChild('propertiesFormContainer', {read: ViewContainerRef}) set viewContainerRef(ref: ViewContainerRef) {
+		this.fields.forEach(field => {
+			field.htmlContent = this.htmlService.getInnerHtml(field.uiComponentType, ref);
+		})
+	}
 
 	constructor(
 		@Inject(MatDialogRef) public dialogRef: MatDialogRef<PropertiesDialogComponent>,
 		@Inject(MAT_DIALOG_DATA) public uiComponent: UiComponent<any>,
-		@Inject(HtmlService) htmlService) {
-		this.htmlService = htmlService;
-		this.properties = uiComponent.getProperties();
+		@Inject(HtmlService) public htmlService) {
 	}
 
-	getInnerHtml(property: Property) {
-		if (this.viewContainerRef) {
-			let componentRef: ComponentRef<UiComponent<any>>;
-
-			if (this.fields.has(property.text)) {
-				componentRef = this.fields.get(property.text);
-			} else {
-				componentRef = this.htmlService.createUiComponent(property.uiComponentType, this.viewContainerRef);
-				this.fields.set(property.text, componentRef);
-			}
-
-			return this.htmlService.getHtmlForComponentRef(componentRef);
-		}
-
-		return {};
+	ngOnInit(): void {
+		this.fields = this.uiComponent.getProperties().map(property => new PropertyUiComponent(property));
 	}
 
 	onSubmit() {
-		this.fields.forEach(value => console.log(value.instance.getValue()));
+		// this.fields.forEach(value => console.log(value.getValue()));
 		this.dialogRef.close(false);
 	}
 
