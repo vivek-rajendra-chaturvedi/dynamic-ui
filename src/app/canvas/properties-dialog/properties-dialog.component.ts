@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit, ViewChild, ViewContainerRef} from '@angular/core';
+import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {UiComponent} from "../../domain/ui_component";
 import {HtmlService} from "../../services/HtmlService";
@@ -9,13 +9,23 @@ import {PropertyUiComponent} from "../../domain/PropertyUiComponent";
 	templateUrl: './properties-dialog.component.html',
 	styleUrls: ['./properties-dialog.component.scss']
 })
-export class PropertiesDialogComponent implements OnInit {
+export class PropertiesDialogComponent {
 
 	fields: PropertyUiComponent[] = [];
 
 	@ViewChild('propertiesFormContainer', {read: ViewContainerRef}) set viewContainerRef(ref: ViewContainerRef) {
-		this.fields.forEach(field => {
-			field.htmlContent = this.htmlService.getInnerHtml(field.uiComponentType, ref);
+		this.fields = this.uiComponent.getProperties().map(property => {
+			let propertyComponent = new PropertyUiComponent(property);
+
+			let fieldComponentRef = this.htmlService.createUiComponent(property.uiComponentType, ref);
+
+			fieldComponentRef.instance.setId(propertyComponent.id);
+
+			fieldComponentRef.changeDetectorRef.detectChanges();
+
+			propertyComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
+
+			return propertyComponent;
 		})
 	}
 
@@ -25,13 +35,12 @@ export class PropertiesDialogComponent implements OnInit {
 		@Inject(HtmlService) public htmlService) {
 	}
 
-	ngOnInit(): void {
-		this.fields = this.uiComponent.getProperties().map(property => new PropertyUiComponent(property));
-	}
-
 	onSubmit() {
-		// this.fields.forEach(value => console.log(value.getValue()));
-		this.dialogRef.close(false);
+		let data = {};
+		this.fields.forEach(field => {
+			data[field.label] = (<HTMLInputElement>document.getElementById(field.id)).value;
+		});
+		this.dialogRef.close(data);
 	}
 
 	onClose() {

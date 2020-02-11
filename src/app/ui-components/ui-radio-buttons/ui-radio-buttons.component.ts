@@ -10,6 +10,7 @@ import {UiComponent} from "../../domain/ui_component";
 })
 export class UiRadioButtonsComponent implements OnInit, UiComponent<UiRadioButtonsComponent> {
 
+  id: number;
   items = ['1', '2'];
 
   constructor() { }
@@ -29,5 +30,9 @@ export class UiRadioButtonsComponent implements OnInit, UiComponent<UiRadioButto
 
   getValue(): any {
     return "";
+  }
+
+  setId(id: number) {
+    this.id = id;
   }
 }

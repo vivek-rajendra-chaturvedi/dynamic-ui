@@ -9,6 +9,7 @@ import {UiComponent} from "../../domain/ui_component";
   styleUrls: ['./ui-label.component.scss']
 })
 export class UiLabelComponent implements OnInit, UiComponent<UiLabelComponent> {
+  id: number;
   text: string;
 
   constructor() { }
@@ -30,5 +31,9 @@ export class UiLabelComponent implements OnInit, UiComponent<UiLabelComponent> {
 
   getValue(): any {
     return this.text;
+  }
+
+  setId(id: number) {
+    this.id = id;
   }
 }

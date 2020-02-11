@@ -3,7 +3,9 @@ import {SafeHtml} from "@angular/platform-browser";
 export class CanvasUiComponent {
 	private readonly _id: number;
 	private readonly _uiComponentType: any;
-	private _htmlContent: SafeHtml;
+
+	htmlContent: SafeHtml;
+	data: any;
 
 	constructor(uiComponentType: any) {
 		this._id = new Date().getMilliseconds();
@@ -16,13 +18,5 @@ export class CanvasUiComponent {
 
 	get uiComponentType(): any {
 		return this._uiComponentType;
-	}
-
-	get htmlContent(): SafeHtml {
-		return this._htmlContent;
-	}
-
-	set htmlContent(value: SafeHtml) {
-		this._htmlContent = value;
 	}
 }

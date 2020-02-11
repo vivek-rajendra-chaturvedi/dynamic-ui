@@ -42,8 +42,10 @@ export class CanvasComponent {
 			data: this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef).instance
 		});
 
-		dialogRef.afterClosed().subscribe(() => {
-			console.log('The dialog was closed');
+		dialogRef.afterClosed().subscribe(data => {
+			if (data) {
+				canvasUiComponent.data = data;
+			}
 		});
 	}
 }

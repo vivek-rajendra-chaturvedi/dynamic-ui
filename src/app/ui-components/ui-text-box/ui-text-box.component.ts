@@ -9,6 +9,7 @@ import {Property} from "../../domain/property";
 })
 export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponent> {
 
+  id: number;
   value: string;
 
   constructor() { }
@@ -28,5 +29,9 @@ export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponen
 
   getValue(): any {
     return this.value;
+  }
+
+  setId(id: number) {
+    this.id = id;
   }
 }

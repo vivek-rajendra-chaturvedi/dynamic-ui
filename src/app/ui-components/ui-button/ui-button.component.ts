@@ -9,6 +9,8 @@ import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
   styleUrls: ['./ui-button.component.scss']
 })
 export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent> {
+
+  id: number;
   text: string;
 
   constructor() { }
@@ -31,5 +33,9 @@ export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent>
 
   getValue(): any {
     return this.text;
+  }
+
+  setId(id: number) {
+    this.id = id;
   }
 }

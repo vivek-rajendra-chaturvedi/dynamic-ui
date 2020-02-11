@@ -1,20 +1,21 @@
 import {SafeHtml} from "@angular/platform-browser";
 import {Property} from "./property";
+import { v4 as uuid } from 'uuid';
 
 export class PropertyUiComponent {
 
-	private readonly _id: number;
+	private readonly _id: string;
 	private readonly _uiComponentType: any;
 	private readonly _label: string;
 	private _htmlContent: SafeHtml;
 
 	constructor(property: Property) {
-		this._id = new Date().getMilliseconds();
+		this._id = uuid();
 		this._label = property.text;
 		this._uiComponentType = property.uiComponentType;
 	}
 
-	get id(): number {
+	get id(): string {
 		return this._id;
 	}
 

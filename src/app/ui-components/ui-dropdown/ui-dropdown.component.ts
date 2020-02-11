@@ -9,6 +9,7 @@ import {UiComponent} from "../../domain/ui_component";
   styleUrls: ['./ui-dropdown.component.scss']
 })
 export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownComponent> {
+  id: number;
   items = ['One', 'Two', 'Three'];
 
   constructor() { }
@@ -28,5 +29,9 @@ export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownCompon
 
   getValue(): any {
     return "";
+  }
+
+  setId(id: number) {
+    this.id = id;
   }
 }

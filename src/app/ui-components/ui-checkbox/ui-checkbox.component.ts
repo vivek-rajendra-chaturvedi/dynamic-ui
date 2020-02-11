@@ -10,6 +10,7 @@ import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 })
 export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxComponent> {
 
+  id: number;
   items = ['Yes', 'No'];
 
   constructor() { }
@@ -31,4 +32,7 @@ export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxCompon
     return "";
   }
 
+  setId(id: number) {
+    this.id = id;
+  }
 }
