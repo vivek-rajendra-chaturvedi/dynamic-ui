@@ -2,36 +2,51 @@ import {Component, OnInit, Type} from '@angular/core';
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {UiComponent} from "../../domain/ui_component";
+import {v4 as uuid} from 'uuid';
 
 @Component({
-  selector: 'app-ui-dropdown',
-  templateUrl: './ui-dropdown.component.html',
-  styleUrls: ['./ui-dropdown.component.scss']
+	selector: 'app-ui-dropdown',
+	templateUrl: './ui-dropdown.component.html',
+	styleUrls: ['./ui-dropdown.component.scss']
 })
 export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownComponent> {
-  id: number;
-  items = ['One', 'Two', 'Three'];
 
-  constructor() { }
+	private properties: Property[];
 
-  ngOnInit(): void {
-  }
+	ngOnInit(): void {
+		this.properties = [
+			new Property("id", uuid(), UiTextBoxComponent),
+			new Property("values", "One,Two,Three", UiTextBoxComponent),
+			new Property("width", "50px", UiTextBoxComponent),
+			new Property("margin", "5px", UiTextBoxComponent)
+		];
+	}
 
-  getProperties(): Property[] {
-    return [
-      new Property("text", UiTextBoxComponent)
-    ];
-  }
+	getKind(): Type<UiDropdownComponent> {
+		return UiDropdownComponent;
+	}
 
-  getKind(): Type<UiDropdownComponent> {
-    return UiDropdownComponent;
-  }
+	getProperties(): Property[] {
+		return this.properties;
+	}
 
-  getValue(): any {
-    return "";
-  }
+	getProperty(name: string) {
+		return this.findProperty(name).value;
+	}
 
-  setId(id: number) {
-    this.id = id;
-  }
+	setProperty(name: string, value: any) {
+		this.findProperty(name).value = value;
+	}
+
+	setValue(value: any) {
+	}
+
+	private findProperty(name: string) {
+		return this.properties.find(property => property.name === name);
+	}
+
+	applyCssProperties() {
+
+	}
+
 }

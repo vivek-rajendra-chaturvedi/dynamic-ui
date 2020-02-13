@@ -1,10 +1,5 @@
 export class Property {
 
-	text: string;
-	uiComponentType: any;
-
-	constructor(text: string, uiComponentType: any) {
-		this.text = text;
-		this.uiComponentType = uiComponentType;
+	constructor(public name: string, public value: any, public uiComponentType: any) {
 	}
 }

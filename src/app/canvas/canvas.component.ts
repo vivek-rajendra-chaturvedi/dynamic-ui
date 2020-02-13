@@ -24,7 +24,12 @@ export class CanvasComponent {
 	}
 
 	addUiComponent(uiComponent: any) {
-		let canvasUiComponent = new CanvasUiComponent(uiComponent);
+		let fieldComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
+
+		let canvasUiComponent = new CanvasUiComponent(uiComponent, fieldComponentRef.instance.getProperties());
+
+		canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
+
 		canvasUiComponent.htmlContent = this.htmlService.getInnerHtml(uiComponent, this.viewContainerRef);
 		this.canvasUiComponents.push(canvasUiComponent);
 	}
@@ -39,12 +44,22 @@ export class CanvasComponent {
 		let canvasUiComponent = this.canvasUiComponents.find(uiComponent => uiComponent.id === uiComponentId);
 
 		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
-			data: this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef).instance
+			data: canvasUiComponent.properties
 		});
 
 		dialogRef.afterClosed().subscribe(data => {
 			if (data) {
-				canvasUiComponent.data = data;
+				let fieldComponentRef = this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef);
+
+				canvasUiComponent.properties.forEach(property => fieldComponentRef.instance.setProperty(property.name, property.value));
+
+				fieldComponentRef.changeDetectorRef.detectChanges();
+
+				fieldComponentRef.instance.applyCssProperties();
+
+				fieldComponentRef.changeDetectorRef.detectChanges();
+
+				canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
 			}
 		});
 	}

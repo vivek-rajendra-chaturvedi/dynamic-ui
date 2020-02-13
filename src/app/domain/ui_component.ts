@@ -2,8 +2,10 @@ import {Property} from "./property";
 import {Type} from "@angular/core";
 
 export interface UiComponent<T> {
-	setId(id: number);
+	getProperty(name: string): Property;
+	setProperty(name: string, value: any);
 	getProperties(): Property[];
 	getKind(): Type<T>;
-	getValue(): any;
+	setValue(value: any);
+	applyCssProperties();
 }

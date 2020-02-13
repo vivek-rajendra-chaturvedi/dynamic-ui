@@ -11,7 +11,7 @@ export class PropertyUiComponent {
 
 	constructor(property: Property) {
 		this._id = uuid();
-		this._label = property.text;
+		this._label = property.name;
 		this._uiComponentType = property.uiComponentType;
 	}
 

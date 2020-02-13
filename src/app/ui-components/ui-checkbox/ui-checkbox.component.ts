@@ -2,37 +2,51 @@ import {Component, OnInit, Type} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
+import {v4 as uuid} from 'uuid';
 
 @Component({
-  selector: 'ui-checkbox',
-  templateUrl: './ui-checkbox.component.html',
-  styleUrls: ['./ui-checkbox.component.scss']
+	selector: 'ui-checkbox',
+	templateUrl: './ui-checkbox.component.html',
+	styleUrls: ['./ui-checkbox.component.scss']
 })
 export class UiCheckboxComponent implements OnInit, UiComponent<UiCheckboxComponent> {
 
-  id: number;
-  items = ['Yes', 'No'];
+	private properties: Property[];
 
-  constructor() { }
+	ngOnInit(): void {
+		this.properties = [
+			new Property("id", uuid(), UiTextBoxComponent),
+			new Property("options", "Yes,No", UiTextBoxComponent),
+			new Property("width", "50px", UiTextBoxComponent),
+			new Property("margin", "5px", UiTextBoxComponent)
+		];
+	}
 
-  ngOnInit(): void {
-  }
+	getKind(): Type<UiCheckboxComponent> {
+		return UiCheckboxComponent;
+	}
 
-  getProperties(): Property[] {
-    return [
-      new Property("text", UiTextBoxComponent)
-    ];
-  }
+	getProperties(): Property[] {
+		return this.properties;
+	}
 
-  getKind(): Type<UiCheckboxComponent> {
-    return UiCheckboxComponent;
-  }
+	getProperty(name: string) {
+		return this.findProperty(name).value;
+	}
 
-  getValue(): any {
-    return "";
-  }
+	setProperty(name: string, value: any) {
+		this.findProperty(name).value = value;
+	}
 
-  setId(id: number) {
-    this.id = id;
-  }
+	setValue(value: any) {
+	}
+
+	private findProperty(name: string) {
+		return this.properties.find(property => property.name === name);
+	}
+
+	applyCssProperties() {
+
+	}
+
 }

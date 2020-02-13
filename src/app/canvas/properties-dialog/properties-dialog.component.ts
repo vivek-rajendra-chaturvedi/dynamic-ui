@@ -1,8 +1,8 @@
 import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
-import {UiComponent} from "../../domain/ui_component";
 import {HtmlService} from "../../services/HtmlService";
 import {PropertyUiComponent} from "../../domain/PropertyUiComponent";
+import {Property} from "../../domain/property";
 
 @Component({
 	selector: 'app-properties-dialog',
@@ -14,12 +14,13 @@ export class PropertiesDialogComponent {
 	fields: PropertyUiComponent[] = [];
 
 	@ViewChild('propertiesFormContainer', {read: ViewContainerRef}) set viewContainerRef(ref: ViewContainerRef) {
-		this.fields = this.uiComponent.getProperties().map(property => {
+		this.fields = this.properties.map(property => {
 			let propertyComponent = new PropertyUiComponent(property);
 
 			let fieldComponentRef = this.htmlService.createUiComponent(property.uiComponentType, ref);
 
-			fieldComponentRef.instance.setId(propertyComponent.id);
+			fieldComponentRef.instance.setProperty("id", propertyComponent.id);
+			fieldComponentRef.instance.setValue(property.value);
 
 			fieldComponentRef.changeDetectorRef.detectChanges();
 
@@ -31,16 +32,15 @@ export class PropertiesDialogComponent {
 
 	constructor(
 		@Inject(MatDialogRef) public dialogRef: MatDialogRef<PropertiesDialogComponent>,
-		@Inject(MAT_DIALOG_DATA) public uiComponent: UiComponent<any>,
+		@Inject(MAT_DIALOG_DATA) public properties: Property[],
 		@Inject(HtmlService) public htmlService) {
 	}
 
 	onSubmit() {
-		let data = {};
 		this.fields.forEach(field => {
-			data[field.label] = (<HTMLInputElement>document.getElementById(field.id)).value;
+			this.properties.find(property => property.name === field.label).value = (<HTMLInputElement>document.getElementById(field.id)).value;
 		});
-		this.dialogRef.close(data);
+		this.dialogRef.close(true);
 	}
 
 	onClose() {

@@ -2,40 +2,53 @@ import {Component, OnInit, Type} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
+import {v4 as uuid} from 'uuid';
+import {CssProperty} from "../../domain/css_property";
 
 @Component({
-  selector: 'app-ui-button',
-  templateUrl: './ui-button.component.html',
-  styleUrls: ['./ui-button.component.scss']
+	selector: 'app-ui-button',
+	templateUrl: './ui-button.component.html',
+	styleUrls: ['./ui-button.component.scss']
 })
 export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent> {
 
-  id: number;
-  text: string;
+	private properties: Property[];
 
-  constructor() { }
+	ngOnInit(): void {
+		this.properties = [
+			new Property("id", uuid(), UiTextBoxComponent),
+			new Property("text", "Button!!", UiTextBoxComponent),
+			new CssProperty("width", "50px", UiTextBoxComponent),
+			new CssProperty("margin", "5px", UiTextBoxComponent)
+		];
+	}
 
-  ngOnInit(): void {
-    this.text = "Button!"
-  }
+	getKind(): Type<UiButtonComponent> {
+		return UiButtonComponent;
+	}
 
-  getProperties(): Property[] {
-    return [
-      new Property("Button Text", UiTextBoxComponent),
-      new Property("width", UiTextBoxComponent),
-      new Property("margin", UiTextBoxComponent)
-    ];
-  }
+	getProperties(): Property[] {
+		return this.properties;
+	}
 
-  getKind(): Type<UiButtonComponent> {
-    return UiButtonComponent;
-  }
+	getProperty(name: string) {
+		return this.findProperty(name).value;
+	}
 
-  getValue(): any {
-    return this.text;
-  }
+	setProperty(name: string, value: any) {
+		this.findProperty(name).value = value;
+	}
 
-  setId(id: number) {
-    this.id = id;
-  }
+	setValue(value: any) {
+	}
+
+	private findProperty(name: string) {
+		return this.properties.find(property => property.name === name);
+	}
+
+	applyCssProperties() {
+		this.properties
+			.filter(property => property instanceof CssProperty)
+			.forEach(property => document.getElementById(this.getProperty('id')).style[property.name] = property.value);
+	}
 }
