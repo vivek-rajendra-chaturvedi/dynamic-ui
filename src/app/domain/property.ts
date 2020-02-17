@@ -1,5 +1,5 @@
 export class Property {
 
-	constructor(public name: string, public value: any, public uiComponentType: any) {
+	constructor(public name: string, public value: any) {
 	}
 }

@@ -1,19 +1,19 @@
 import {SafeHtml} from "@angular/platform-browser";
-import {Property} from "./property";
+import {Properties} from "./properties";
 
 export class CanvasUiComponent {
 	private readonly _uiComponentType: any;
 
 	htmlContent: SafeHtml;
-	properties: Property[];
+	properties: Properties;
 
-	constructor(uiComponentType: any, properties: Property[]) {
+	constructor(uiComponentType: any, properties: Properties) {
 		this.properties = properties;
 		this._uiComponentType = uiComponentType;
 	}
 
 	get id(): string {
-		return this.properties.find(property => property.name == 'id').value;
+		return this.properties.getProperty('id');
 	}
 
 	get uiComponentType(): any {

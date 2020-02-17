@@ -5,6 +5,7 @@ import {PropertiesDialogComponent} from "./properties-dialog/properties-dialog.c
 import {MatDialog} from "@angular/material/dialog";
 import {CanvasUiComponent} from "../domain/canvasUiComponent";
 import {CssProperty} from "../domain/css_property";
+import {Properties} from "../domain/properties";
 
 @Component({
 	selector: 'open-space',
@@ -25,13 +26,12 @@ export class CanvasComponent {
 	}
 
 	addUiComponent(uiComponent: any) {
-		let fieldComponentRef = this.htmlService.createUiComponent(uiComponent, this.viewContainerRef);
+		let fieldComponentRef = this.htmlService.createUiComponentRef(uiComponent, this.viewContainerRef);
 
-		let canvasUiComponent = new CanvasUiComponent(uiComponent, fieldComponentRef.instance.getProperties());
+		let canvasUiComponent = new CanvasUiComponent(uiComponent, fieldComponentRef.instance.properties);
 
-		canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
+		this.renderUiComponent(canvasUiComponent, new Properties());
 
-		canvasUiComponent.htmlContent = this.htmlService.getInnerHtml(uiComponent, this.viewContainerRef);
 		this.canvasUiComponents.push(canvasUiComponent);
 	}
 
@@ -50,22 +50,27 @@ export class CanvasComponent {
 
 		dialogRef.afterClosed().subscribe(properties => {
 			if (properties) {
-				let fieldComponentRef = this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef);
-
-				properties.forEach(property => fieldComponentRef.instance.setProperty(property.name, property.value));
-
-				fieldComponentRef.changeDetectorRef.detectChanges();
-
-				canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
-
-				setTimeout(() => {
-					let element = document.getElementById(fieldComponentRef.instance.getProperty('id'));
-					properties
-						.filter(property => property instanceof CssProperty)
-						.forEach(property => element.style[property.name] = property.value);
-				}, 1);
+				this.renderUiComponent(canvasUiComponent, properties);
 			}
 		});
+	}
+
+	private renderUiComponent(canvasUiComponent: CanvasUiComponent, properties: Properties) {
+		let fieldComponentRef = this.htmlService.createUiComponentRef(canvasUiComponent.uiComponentType, this.viewContainerRef);
+
+		fieldComponentRef.instance.properties.append(properties);
+
+		fieldComponentRef.changeDetectorRef.detectChanges();
+
+		canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
+
+		setTimeout(() => {
+			let element = document.getElementById(fieldComponentRef.instance.properties.getProperty('id'));
+			fieldComponentRef.instance.properties
+				.getProperties()
+				.filter(property => property instanceof CssProperty)
+				.forEach(property => element.style[property.name] = property.value);
+		}, 1);
 	}
 }
 

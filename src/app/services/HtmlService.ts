@@ -21,7 +21,7 @@ export class HtmlService {
 		this.factoryResolver = factoryResolver;
 	}
 
-	createUiComponent(uiComponent: any, viewContainerRef: ViewContainerRef): ComponentRef<UiComponent<any>> {
+	createUiComponentRef(uiComponent: any, viewContainerRef: ViewContainerRef): ComponentRef<UiComponent<any>> {
 		const factory = this.factoryResolver.resolveComponentFactory(uiComponent);
 		const component = factory.create(viewContainerRef.injector);
 		component.changeDetectorRef.detectChanges();
@@ -38,7 +38,7 @@ export class HtmlService {
 	}
 
 	getInnerHtml(uiComponent: any, viewContainerRef: ViewContainerRef) {
-		let uiComponentRef = this.createUiComponent(uiComponent, viewContainerRef);
+		let uiComponentRef = this.createUiComponentRef(uiComponent, viewContainerRef);
 		return this.getHtmlForComponentRef(uiComponentRef);
 	}
 }

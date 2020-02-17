@@ -1,5 +1,6 @@
 import {Component, OnInit, Type} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
+import {Properties} from "../../domain/properties";
 import {Property} from "../../domain/property";
 import {v4 as uuid} from 'uuid';
 
@@ -10,44 +11,21 @@ import {v4 as uuid} from 'uuid';
 })
 export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponent> {
 
-	private properties: Property[];
+	properties: Properties;
 	value: any;
 
 	ngOnInit(): void {
-		this.properties = [
-			new Property("id", uuid(), UiTextBoxComponent),
-			new Property("values", "One,Two,Three", UiTextBoxComponent),
-			new Property("width", "50px", UiTextBoxComponent),
-			new Property("margin", "5px", UiTextBoxComponent)
-		];
+		this.properties = new Properties()
+			.add(new Property("id", uuid()))
+			.add(new Property("options", "1,2,3"))
+			.append(Properties.DEFAULT());
 	}
 
 	getKind(): Type<UiTextBoxComponent> {
 		return UiTextBoxComponent;
 	}
 
-	getProperties(): Property[] {
-		return this.properties;
-	}
-
-	getProperty(name: string) {
-		return this.findProperty(name).value;
-	}
-
-	setProperty(name: string, value: any) {
-		this.findProperty(name).value = value;
-	}
-
 	setValue(value: any) {
 		this.value = value;
 	}
-
-	private findProperty(name: string) {
-		return this.properties.find(property => property.name === name);
-	}
-
-	applyCssProperties() {
-
-	}
-
 }

@@ -2,7 +2,7 @@ import {Component, Inject, OnInit, ViewChild, ViewContainerRef} from '@angular/c
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {HtmlService} from "../../services/HtmlService";
 import {PropertyUiComponent} from "../../domain/PropertyUiComponent";
-import {Property} from "../../domain/property";
+import {Properties} from "../../domain/properties";
 
 @Component({
 	selector: 'app-properties-dialog',
@@ -17,17 +17,17 @@ export class PropertiesDialogComponent implements OnInit{
 
 	constructor(
 		@Inject(MatDialogRef) public dialogRef: MatDialogRef<PropertiesDialogComponent>,
-		@Inject(MAT_DIALOG_DATA) public properties: Property[],
+		@Inject(MAT_DIALOG_DATA) public properties: Properties,
 		@Inject(HtmlService) public htmlService) {
 	}
 
 	ngOnInit() {
-		this.fields = this.properties.map(property => new PropertyUiComponent(property));
+		this.fields = this.properties.getProperties().map(property => new PropertyUiComponent(property));
 	}
 
 	onSubmit() {
 		this.fields.forEach(field => {
-			this.properties.find(property => property.name === field.label).value = field.value;
+			this.properties.setProperty(field.label, field.value);
 		});
 		this.dialogRef.close(this.properties);
 	}

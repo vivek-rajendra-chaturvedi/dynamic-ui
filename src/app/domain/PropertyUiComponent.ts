@@ -4,7 +4,6 @@ import {v4 as uuid} from 'uuid';
 export class PropertyUiComponent {
 
 	private readonly _id: string;
-	private readonly _uiComponentType: any;
 	private readonly _label: string;
 	private _value: any;
 
@@ -12,7 +11,6 @@ export class PropertyUiComponent {
 		this._id = uuid();
 		this._label = property.name;
 		this._value = property.value;
-		this._uiComponentType = property.uiComponentType;
 	}
 
 	get id(): string {

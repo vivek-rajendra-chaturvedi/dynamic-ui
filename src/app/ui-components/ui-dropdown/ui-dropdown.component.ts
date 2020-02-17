@@ -3,6 +3,7 @@ import {Property} from "../../domain/property";
 import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {UiComponent} from "../../domain/ui_component";
 import {v4 as uuid} from 'uuid';
+import {Properties} from "../../domain/properties";
 
 @Component({
 	selector: 'app-ui-dropdown',
@@ -11,42 +12,19 @@ import {v4 as uuid} from 'uuid';
 })
 export class UiDropdownComponent implements OnInit, UiComponent<UiDropdownComponent> {
 
-	private properties: Property[];
+	properties: Properties;
 
 	ngOnInit(): void {
-		this.properties = [
-			new Property("id", uuid(), UiTextBoxComponent),
-			new Property("values", "One,Two,Three", UiTextBoxComponent),
-			new Property("width", "50px", UiTextBoxComponent),
-			new Property("margin", "5px", UiTextBoxComponent)
-		];
+		this.properties = new Properties()
+			.add(new Property("id", uuid()))
+			.add(new Property("values", "One,Two,Three"))
+			.append(Properties.DEFAULT());
 	}
 
 	getKind(): Type<UiDropdownComponent> {
 		return UiDropdownComponent;
 	}
 
-	getProperties(): Property[] {
-		return this.properties;
-	}
-
-	getProperty(name: string) {
-		return this.findProperty(name).value;
-	}
-
-	setProperty(name: string, value: any) {
-		this.findProperty(name).value = value;
-	}
-
 	setValue(value: any) {
 	}
-
-	private findProperty(name: string) {
-		return this.properties.find(property => property.name === name);
-	}
-
-	applyCssProperties() {
-
-	}
-
 }

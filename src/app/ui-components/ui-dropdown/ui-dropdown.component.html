@@ -1,5 +1,5 @@
-<mat-select id="{{getProperty('id')}}">
-	<mat-option *ngFor="let value of getProperty('values').split(',')">
+<mat-select id="{{properties.getProperty('id')}}">
+	<mat-option *ngFor="let value of properties.getProperty('values').split(',')">
 		{{value}}
 	</mat-option>
 </mat-select>
