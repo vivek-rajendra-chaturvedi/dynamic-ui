@@ -4,6 +4,7 @@ import {HtmlService} from "../services/HtmlService";
 import {PropertiesDialogComponent} from "./properties-dialog/properties-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
 import {CanvasUiComponent} from "../domain/canvasUiComponent";
+import {CssProperty} from "../domain/css_property";
 
 @Component({
 	selector: 'open-space',
@@ -57,10 +58,12 @@ export class CanvasComponent {
 
 				canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
 
-				// let element = document.getElementById(canvasUiComponent.id);
-				// properties
-				// 	.filter(property => property instanceof CssProperty)
-				// 	.forEach(property => element.style[property.name] = property.value);
+				setTimeout(() => {
+					let element = document.getElementById(fieldComponentRef.instance.getProperty('id'));
+					properties
+						.filter(property => property instanceof CssProperty)
+						.forEach(property => element.style[property.name] = property.value);
+				}, 1);
 			}
 		});
 	}
