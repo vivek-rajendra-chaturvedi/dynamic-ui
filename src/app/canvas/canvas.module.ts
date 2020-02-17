@@ -7,6 +7,7 @@ import {PropertiesDialogComponent} from './properties-dialog/properties-dialog.c
 import {MatDialogModule} from "@angular/material/dialog";
 import {MatInputModule} from "@angular/material/input";
 import {MatButtonModule} from "@angular/material/button";
+import {FormsModule} from "@angular/forms";
 
 @NgModule({
 	declarations: [
@@ -19,7 +20,8 @@ import {MatButtonModule} from "@angular/material/button";
 		DragDropModule,
 		MatDialogModule,
 		MatInputModule,
-		MatButtonModule
+		MatButtonModule,
+		FormsModule
 	],
 	providers: [],
 	exports: [

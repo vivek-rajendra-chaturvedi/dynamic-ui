@@ -5,7 +5,7 @@
 			<ng-container>
 				<div class="field-container" *ngFor="let field of fields">
 					<span class="field-name">{{field.label}}</span>
-					<span [innerHTML]="field.htmlContent"></span>
+					<input id="{{field.id}}" type=text placeholder=" " [(ngModel)]="field.value"/>
 					<br/>
 				</div>
 			</ng-container>

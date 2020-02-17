@@ -9,6 +9,7 @@ import {MatRadioModule} from "@angular/material/radio";
 import {MatSelectModule} from "@angular/material/select";
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {CommonModule} from "@angular/common";
+import {FormsModule} from "@angular/forms";
 
 @NgModule({
 	declarations: [
@@ -23,7 +24,8 @@ import {CommonModule} from "@angular/common";
 		MatRadioModule,
 		MatSelectModule,
 		MatCheckboxModule,
-		CommonModule
+		CommonModule,
+		FormsModule
 	],
 	providers: [],
 })

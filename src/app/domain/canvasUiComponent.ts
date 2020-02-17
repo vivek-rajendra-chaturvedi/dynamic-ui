@@ -12,7 +12,7 @@ export class CanvasUiComponent {
 		this._uiComponentType = uiComponentType;
 	}
 
-	get id(): number {
+	get id(): string {
 		return this.properties.find(property => property.name == 'id').value;
 	}
 

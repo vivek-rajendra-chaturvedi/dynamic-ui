@@ -38,7 +38,7 @@ export class CanvasComponent {
 		return this.htmlService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
-	onUiComponentContextClick(event: Event, uiComponentId: number) {
+	onUiComponentContextClick(event: Event, uiComponentId: string) {
 		event.preventDefault();
 
 		let canvasUiComponent = this.canvasUiComponents.find(uiComponent => uiComponent.id === uiComponentId);
@@ -47,19 +47,20 @@ export class CanvasComponent {
 			data: canvasUiComponent.properties
 		});
 
-		dialogRef.afterClosed().subscribe(data => {
-			if (data) {
+		dialogRef.afterClosed().subscribe(properties => {
+			if (properties) {
 				let fieldComponentRef = this.htmlService.createUiComponent(canvasUiComponent.uiComponentType, this.viewContainerRef);
 
-				canvasUiComponent.properties.forEach(property => fieldComponentRef.instance.setProperty(property.name, property.value));
-
-				fieldComponentRef.changeDetectorRef.detectChanges();
-
-				fieldComponentRef.instance.applyCssProperties();
+				properties.forEach(property => fieldComponentRef.instance.setProperty(property.name, property.value));
 
 				fieldComponentRef.changeDetectorRef.detectChanges();
 
 				canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
+
+				// let element = document.getElementById(canvasUiComponent.id);
+				// properties
+				// 	.filter(property => property instanceof CssProperty)
+				// 	.forEach(property => element.style[property.name] = property.value);
 			}
 		});
 	}
