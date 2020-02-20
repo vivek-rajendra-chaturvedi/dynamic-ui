@@ -1,7 +1,6 @@
-import {Component, OnInit, Type} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Property} from "../../domain/property";
-import {UiTextBoxComponent} from "../ui-text-box/ui-text-box.component";
 import {v4 as uuid} from 'uuid';
 import {Properties} from "../../domain/properties";
 
@@ -19,12 +18,5 @@ export class UiButtonComponent implements OnInit, UiComponent<UiButtonComponent>
 			.add(new Property("id", uuid()))
 			.add(new Property("text", "Button!!"))
 			.append(Properties.DEFAULT());
-	}
-
-	getKind(): Type<UiButtonComponent> {
-		return UiButtonComponent;
-	}
-
-	setValue(value: any) {
 	}
 }

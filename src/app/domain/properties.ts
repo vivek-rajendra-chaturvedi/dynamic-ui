@@ -37,10 +37,10 @@ export class Properties {
 
 	static DEFAULT(): Properties {
 		return new Properties()
-			.add(new CssProperty("width", "150px"))
+			.add(new CssProperty("width", "wrap"))
 			.add(new CssProperty("margin", "5px"))
 			.add(new CssProperty("color", "#000000"))
-			.add(new CssProperty("background-color", "#ffffff"))
+			.add(new CssProperty("background-color", ""))
 			.add(new CssProperty("font-weight", "300"))
 			.add(new CssProperty("font-size", "18px"));
 	}

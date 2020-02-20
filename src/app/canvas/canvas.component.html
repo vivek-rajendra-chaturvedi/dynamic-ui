@@ -1,7 +1,7 @@
 <div #openSpaceContainer id="openSpaceContainer">
 	<ng-container *ngFor="let canvasComponent of canvasUiComponents">
-		<div cdkDrag [innerHTML]="canvasComponent.htmlContent" class="ui_component_container"
-				 (contextmenu)="onUiComponentContextClick($event ,canvasComponent.id)">
+		<div cdkDrag [innerHTML]="canvasComponent.htmlContent" [cdkDragBoundary]="openSpaceContainer" class="ui_component_container"
+				 (contextmenu)="onUiComponentContextClick($event ,canvasComponent.id)" style="display: inline-block">
 		</div>
 	</ng-container>
 </div>

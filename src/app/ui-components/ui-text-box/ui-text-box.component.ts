@@ -1,4 +1,4 @@
-import {Component, OnInit, Type} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {UiComponent} from "../../domain/ui_component";
 import {Properties} from "../../domain/properties";
 import {Property} from "../../domain/property";
@@ -19,13 +19,5 @@ export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponen
 			.add(new Property("id", uuid()))
 			.add(new Property("options", "1,2,3"))
 			.append(Properties.DEFAULT());
-	}
-
-	getKind(): Type<UiTextBoxComponent> {
-		return UiTextBoxComponent;
-	}
-
-	setValue(value: any) {
-		this.value = value;
 	}
 }
