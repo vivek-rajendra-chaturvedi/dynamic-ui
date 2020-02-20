@@ -1,5 +1,6 @@
-<mat-radio-group id="{{properties.getProperty('id')}}">
-	<mat-radio-button *ngFor="let option of properties.getProperty('options').split(',')">
-		{{option}}
-	</mat-radio-button>
-</mat-radio-group>
+<div id="{{properties.getProperty('id')}}">
+	<ng-container *ngFor="let option of properties.getProperty('options').split(',')">
+		<input type="radio" id="{{option}}" name="radio"/>
+		<label for={{option}}>{{option}}</label>
+	</ng-container>
+</div>

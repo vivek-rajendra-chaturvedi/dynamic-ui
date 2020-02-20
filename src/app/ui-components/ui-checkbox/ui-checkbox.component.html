@@ -1,3 +1,6 @@
-<mat-checkbox id="{{properties.getProperty('id')}}" *ngFor="let option of properties.getProperty('options').split(',')" class="check-box">
-	{{option}}
-</mat-checkbox>
+<div id="{{properties.getProperty('id')}}">
+	<ng-container *ngFor="let option of properties.getProperty('options').split(',')">
+		<input type="checkbox" id="{{option}}"/>
+		<label for={{option}}>{{option}}</label>
+	</ng-container>
+</div>
