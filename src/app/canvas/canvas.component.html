@@ -1,7 +1,15 @@
-<div #openSpaceContainer id="openSpaceContainer">
-	<ng-container *ngFor="let canvasComponent of canvasUiComponents">
-		<div cdkDrag [innerHTML]="canvasComponent.htmlContent" [cdkDragBoundary]="openSpaceContainer" class="ui_component_container"
-				 (contextmenu)="onUiComponentContextClick($event ,canvasComponent.id)" style="display: inline-block">
-		</div>
-	</ng-container>
+<div style="height: 750px">
+	<div #openSpaceContainer id="openSpaceContainer" style="width: 87%; height: 100%; float: left">
+		<ng-container *ngFor="let canvasComponent of canvasUiComponents">
+			<div cdkDrag [innerHTML]="canvasComponent.htmlContent" [cdkDragBoundary]="openSpaceContainer"
+					 class="ui_component_container"
+					 (click)="onUiComponentClick($event, canvasComponent.id)" style="display: inline-block">
+			</div>
+		</ng-container>
+	</div>
+	<div style="width: 13%; height: 100%; background-color: cornflowerblue; float: right">
+		<ui-component-properties [uiComponent]="selectedUiComponent"
+														 (onPropertyChange)="onUiComponentPropertyChange($event)">
+		</ui-component-properties>
+	</div>
 </div>

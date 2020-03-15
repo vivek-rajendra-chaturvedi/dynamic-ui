@@ -1,11 +1,10 @@
 import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
 import {SafeHtml} from '@angular/platform-browser';
 import {HtmlService} from "../services/HtmlService";
-import {PropertiesDialogComponent} from "./properties-dialog/properties-dialog.component";
-import {MatDialog} from "@angular/material/dialog";
 import {CanvasUiComponent} from "../domain/canvasUiComponent";
 import {CssProperty} from "../domain/css_property";
 import {Properties} from "../domain/properties";
+import {Property} from "../domain/property";
 
 @Component({
 	selector: 'open-space',
@@ -17,11 +16,11 @@ export class CanvasComponent {
 	@ViewChild('openSpaceContainer', {read: ViewContainerRef}) viewContainerRef: ViewContainerRef;
 
 	canvasUiComponents: CanvasUiComponent[] = [];
+	selectedUiComponent: CanvasUiComponent;
 
 	private htmlService: HtmlService;
 
-	constructor(@Inject(HtmlService) htmlService,
-							@Inject(MatDialog) public dialog) {
+	constructor(@Inject(HtmlService) htmlService) {
 		this.htmlService = htmlService;
 	}
 
@@ -30,7 +29,7 @@ export class CanvasComponent {
 
 		let canvasUiComponent = new CanvasUiComponent(uiComponent, fieldComponentRef.instance.properties);
 
-		this.renderUiComponent(canvasUiComponent, new Properties());
+		this.renderUiComponent(canvasUiComponent);
 
 		this.canvasUiComponents.push(canvasUiComponent);
 	}
@@ -39,33 +38,27 @@ export class CanvasComponent {
 		return this.htmlService.getHtmlForElement(this.viewContainerRef.element.nativeElement);
 	}
 
-	onUiComponentContextClick(event: Event, uiComponentId: string) {
+	onUiComponentClick(event: Event, uiComponentId: string) {
 		event.preventDefault();
-
-		let canvasUiComponent = this.canvasUiComponents.find(uiComponent => uiComponent.id === uiComponentId);
-
-		const dialogRef = this.dialog.open(PropertiesDialogComponent, {
-			data: canvasUiComponent.properties
-		});
-
-		dialogRef.afterClosed().subscribe(properties => {
-			if (properties) {
-				this.renderUiComponent(canvasUiComponent, properties);
-			}
-		});
+		this.selectedUiComponent = this.canvasUiComponents.find(uiComponent => uiComponent.id === uiComponentId);
 	}
 
-	private renderUiComponent(canvasUiComponent: CanvasUiComponent, properties: Properties) {
+	onUiComponentPropertyChange(property: Property) {
+		this.selectedUiComponent.properties.append(new Properties().add(property));
+		this.renderUiComponent(this.selectedUiComponent);
+	}
+
+	private renderUiComponent(canvasUiComponent: CanvasUiComponent) {
 		let fieldComponentRef = this.htmlService.createUiComponentRef(canvasUiComponent.uiComponentType, this.viewContainerRef);
 
-		fieldComponentRef.instance.properties.append(properties);
+		fieldComponentRef.instance.properties.append(canvasUiComponent.properties);
 
 		fieldComponentRef.changeDetectorRef.detectChanges();
 
 		canvasUiComponent.htmlContent = this.htmlService.getHtmlForComponentRef(fieldComponentRef);
 
 		setTimeout(() => {
-			let element = document.getElementById(fieldComponentRef.instance.properties.getProperty('id'));
+			let element = document.getElementById(fieldComponentRef.instance.properties.getValue('id'));
 			fieldComponentRef.instance.properties
 				.getProperties()
 				.filter(property => property instanceof CssProperty)

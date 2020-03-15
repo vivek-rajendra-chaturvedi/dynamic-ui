@@ -1,5 +1,5 @@
-<div id="{{properties.getProperty('id')}}">
-	<ng-container *ngFor="let option of properties.getProperty('options').split(',')">
+<div id="{{properties.getValue('id')}}">
+	<ng-container *ngFor="let option of properties.getValue('options').split(',')">
 		<input type="checkbox" id="{{option}}"/>
 		<label for={{option}}>{{option}}</label>
 	</ng-container>

@@ -2,7 +2,7 @@
 @import "app/app.component";
 @import "app/toolbar/toolbar.component";
 @import "app/canvas/canvas.component";
-@import "app/canvas/properties-dialog/properties-dialog.component";
+@import "src/app/canvas/properties/properties.component";
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

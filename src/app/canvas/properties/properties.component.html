@@ -1,0 +1,20 @@
+<div>
+	<div>
+		<div #propertiesFormContainer id="propertiesFormContainer" class="properties-form-container">
+			<ng-container>
+				<div class="field-container" *ngFor="let field of fields">
+					<div style="padding: 5px">
+						<div>
+							<label for="{{field.id}}" class="field-name">{{field.label}}</label>
+						</div>
+						<div>
+							<input id="{{field.id}}" type=text placeholder=" " [(ngModel)]="field.value"
+										 (focusout)="onCompletion(field)"/>
+						</div>
+						<mat-divider style="margin: 5px;"></mat-divider>
+					</div>
+				</div>
+			</ng-container>
+		</div>
+	</div>
+</div>

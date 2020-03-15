@@ -23,8 +23,12 @@ export class Properties {
 		return this.properties;
 	}
 
-	getProperty(name: string) {
+	getValue(name: string) {
 		return this.findProperty(name).value;
+	}
+
+	getProperty(name: string) {
+		return this.findProperty(name);
 	}
 
 	setProperty(name: string, value: any) {

@@ -13,7 +13,7 @@ export class CanvasUiComponent {
 	}
 
 	get id(): string {
-		return this.properties.getProperty('id');
+		return this.properties.getValue('id');
 	}
 
 	get uiComponentType(): any {
