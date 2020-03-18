@@ -9,6 +9,12 @@ export class CssProperty extends Property {
 	}
 }
 
+export class DragProperty extends CssProperty {
+	constructor(name: string) {
+		super(name, null);
+	}
+}
+
 export class HelperProperty extends CssProperty {
 	constructor(name: string, value: any) {
 		super(name, value);

@@ -1,4 +1,4 @@
-import {CssProperty, Property} from "./property";
+import {CssProperty, DragProperty, Property} from "./property";
 
 export class Properties {
 	private properties: Property[] = [];
@@ -45,6 +45,7 @@ export class Properties {
 			.add(new CssProperty("color", "#000000"))
 			.add(new CssProperty("background-color", ""))
 			.add(new CssProperty("font-weight", "300"))
-			.add(new CssProperty("font-size", "18px"));
+			.add(new CssProperty("font-size", "18px"))
+			.add(new DragProperty("within"));
 	}
 }

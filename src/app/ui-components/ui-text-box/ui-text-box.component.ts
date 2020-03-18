@@ -17,7 +17,6 @@ export class UiTextBoxComponent implements OnInit, UiComponent<UiTextBoxComponen
 	ngOnInit(): void {
 		this.properties = new Properties()
 			.add(new Property("id", uuid()))
-			.add(new Property("options", "1,2,3"))
 			.append(Properties.DEFAULT());
 	}
 }

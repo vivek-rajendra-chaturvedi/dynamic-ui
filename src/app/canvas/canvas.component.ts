@@ -3,7 +3,7 @@ import {SafeHtml} from '@angular/platform-browser';
 import {HtmlService} from "../services/HtmlService";
 import {CanvasUiComponent} from "./domain/canvasUiComponent";
 import {Properties} from "../properties/domain/properties";
-import {CssProperty, Property} from "../properties/domain/property";
+import {CssProperty, DragProperty, Property} from "../properties/domain/property";
 
 @Component({
 	selector: 'open-space',
@@ -43,7 +43,7 @@ export class CanvasComponent {
 	}
 
 	onUiComponentPropertyChange(property: Property) {
-		this.selectedUiComponent.properties.append(new Properties().add(property));
+		this.selectedUiComponent.properties.add(property);
 		this.renderUiComponent(this.selectedUiComponent);
 	}
 

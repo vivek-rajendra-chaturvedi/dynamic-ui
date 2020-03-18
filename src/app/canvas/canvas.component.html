@@ -1,9 +1,10 @@
 <div style="height: 750px">
 	<div #openSpaceContainer id="openSpaceContainer" style="width: 87%; height: 100%; float: left">
 		<ng-container *ngFor="let canvasComponent of canvasUiComponents">
-			<div cdkDrag [innerHTML]="canvasComponent.htmlContent" [cdkDragBoundary]="openSpaceContainer"
+			<div cdkDrag [cdkDragBoundary]="canvasComponent.within"
 					 class="ui_component_container"
 					 (click)="onUiComponentClick($event, canvasComponent.id)" style="display: inline-block">
+				<div [innerHTML]="canvasComponent.htmlContent"></div>
 			</div>
 		</ng-container>
 	</div>

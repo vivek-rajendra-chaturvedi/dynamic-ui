@@ -36,9 +36,4 @@ export class HtmlService {
 	getHtmlForElement(htmlElement: HTMLElement): SafeHtml {
 		return this.sanitizer.bypassSecurityTrustHtml(htmlElement.innerHTML);
 	}
-
-	getInnerHtml(uiComponent: any, viewContainerRef: ViewContainerRef) {
-		let uiComponentRef = this.createUiComponentRef(uiComponent, viewContainerRef);
-		return this.getHtmlForComponentRef(uiComponentRef);
-	}
 }

@@ -19,4 +19,9 @@ export class CanvasUiComponent {
 	get uiComponentType(): any {
 		return this._uiComponentType;
 	}
+
+	get within(): string {
+		let within = this.properties.getProperty("within").value;
+		return "#" + (within ? within : "openSpaceContainer");
+	}
 }
