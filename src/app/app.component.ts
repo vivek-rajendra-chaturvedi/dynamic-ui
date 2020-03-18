@@ -1,6 +1,6 @@
 import {Component, ViewChild} from '@angular/core';
 import {CanvasComponent} from "./canvas/canvas.component";
-import {UiComponent} from "./domain/ui_component";
+import {UiComponent} from "./ui-components/ui_component";
 
 @Component({
   selector: 'app-root',

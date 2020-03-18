@@ -1,5 +1,5 @@
 import {SafeHtml} from "@angular/platform-browser";
-import {Properties} from "./properties";
+import {Properties} from "../../properties/domain/properties";
 
 export class CanvasUiComponent {
 	private readonly _uiComponentType: any;

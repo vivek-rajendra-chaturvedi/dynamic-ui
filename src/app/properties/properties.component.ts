@@ -1,8 +1,8 @@
 import {Component, EventEmitter, Inject, Input, Output, ViewChild, ViewContainerRef} from '@angular/core';
-import {HtmlService} from "../../services/HtmlService";
-import {PropertyUiComponent} from "../../domain/PropertyUiComponent";
-import {Property} from "../../domain/property";
-import {CanvasUiComponent} from "../../domain/canvasUiComponent";
+import {HtmlService} from "../services/HtmlService";
+import {PropertyUiComponent} from "./domain/PropertyUiComponent";
+import {HelperProperty, Property} from "./domain/property";
+import {CanvasUiComponent} from "../canvas/domain/canvasUiComponent";
 
 @Component({
 	selector: 'ui-component-properties',
@@ -17,7 +17,9 @@ export class PropertiesComponent {
 
 	@Input() set uiComponent(component: CanvasUiComponent) {
 		if (component) {
-			this.fields = component.properties.getProperties().map(property => new PropertyUiComponent(property));
+			this.fields = component.properties.getProperties()
+				.filter(property => !(property instanceof HelperProperty))
+				.map(property => new PropertyUiComponent(property));
 		}
 	}
 	@Output() onPropertyChange: EventEmitter<Property> = new EventEmitter<Property>();

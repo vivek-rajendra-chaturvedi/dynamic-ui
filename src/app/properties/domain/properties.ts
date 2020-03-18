@@ -1,5 +1,4 @@
-import {Property} from "./property";
-import {CssProperty} from "./css_property";
+import {CssProperty, Property} from "./property";
 
 export class Properties {
 	private properties: Property[] = [];

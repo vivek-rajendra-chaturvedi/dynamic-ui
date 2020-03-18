@@ -5,6 +5,7 @@ import {UiRadioButtonsComponent} from "../ui-components/ui-radio-buttons/ui-radi
 import {UiLabelComponent} from "../ui-components/ui-label/ui-label.component";
 import {UiDropdownComponent} from "../ui-components/ui-dropdown/ui-dropdown.component";
 import {UiCheckboxComponent} from "../ui-components/ui-checkbox/ui-checkbox.component";
+import {UiDivComponent} from "../ui-components/ui-div/ui-div.component";
 
 @Component({
   selector: 'toolbar',
@@ -44,6 +45,10 @@ export class ToolbarComponent implements OnInit {
 
   onAddRadioButtons() {
     this.onAddUiComponent.emit(UiRadioButtonsComponent);
+  }
+
+  onAddDiv() {
+    this.onAddUiComponent.emit(UiDivComponent);
   }
 
 	onGenerateHtmlButton() {

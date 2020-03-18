@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
-import {UiComponent} from "../../domain/ui_component";
-import {Properties} from "../../domain/properties";
-import {Property} from "../../domain/property";
+import {UiComponent} from "../ui_component";
+import {Properties} from "../../properties/domain/properties";
+import {Property} from "../../properties/domain/property";
 import {v4 as uuid} from 'uuid';
 
 @Component({

@@ -1,10 +1,9 @@
 import {Component, Inject, ViewChild, ViewContainerRef} from '@angular/core';
 import {SafeHtml} from '@angular/platform-browser';
 import {HtmlService} from "../services/HtmlService";
-import {CanvasUiComponent} from "../domain/canvasUiComponent";
-import {CssProperty} from "../domain/css_property";
-import {Properties} from "../domain/properties";
-import {Property} from "../domain/property";
+import {CanvasUiComponent} from "./domain/canvasUiComponent";
+import {Properties} from "../properties/domain/properties";
+import {CssProperty, Property} from "../properties/domain/property";
 
 @Component({
 	selector: 'open-space',

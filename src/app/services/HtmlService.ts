@@ -7,7 +7,7 @@ import {
 	ViewContainerRef
 } from "@angular/core";
 import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
-import {UiComponent} from "../domain/ui_component";
+import {UiComponent} from "../ui-components/ui_component";
 
 @Injectable({providedIn: "root"})
 export class HtmlService {
